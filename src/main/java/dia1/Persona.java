@@ -3,28 +3,41 @@ package dia1;
 import java.util.List;
 
 /**
- * Record (Java 16): clase de datos inmutable.
- * El compilador genera automáticamente:
- *  - constructor con los 3 campos
- *  - accesores nombre(), edad(), ciudad() (sin prefijo "get")
- *  - equals(), hashCode() y toString() basados en el contenido
+ * Persona con nombre, edad y ciudad.
  *
- * En Java 7 esto serían unas 30 líneas: campos private final,
- * constructor, 3 getters, equals, hashCode y toString.
+ * <p>Record (Java 16): clase de datos inmutable.
+ * El compilador genera automáticamente:</p>
+ * <ul>
+ *   <li>constructor con los 3 campos</li>
+ *   <li>accesores {@code nombre()}, {@code edad()}, {@code ciudad()} (sin prefijo "get")</li>
+ *   <li>{@code equals()}, {@code hashCode()} y {@code toString()} basados en el contenido</li>
+ * </ul>
+ *
+ * <p>En Java 7 esto serían unas 30 líneas: campos {@code private final},
+ * constructor, 3 getters, equals, hashCode y toString.</p>
+ *
+ * @param nombre nombre de la persona
+ * @param edad   edad en años
+ * @param ciudad ciudad de residencia
  */
 public record Persona(String nombre, int edad, String ciudad) {
 
     /**
      * Datos de prueba.
-     * List.of(...) (Java 9) crea una lista INMUTABLE: no se puede añadir,
-     * quitar ni ordenar en el sitio. Por eso en Ordenaciones copiamos antes de ordenar.
      *
-     * En Java 7 se haría con:
-     *   List<Persona> lista = new ArrayList<Persona>();
-     *   lista.add(new Persona("Lucía", 34, "Madrid"));
-     *   ... (una línea add por persona)
-     *   return Collections.unmodifiableList(lista);
-     * o con Arrays.asList(...), que tiene tamaño fijo pero permite modificar elementos.
+     * <p>{@link List#of} (Java 9) crea una lista INMUTABLE: no se puede añadir,
+     * quitar ni ordenar en el sitio. Por eso en {@link Ordenaciones} se copia antes de ordenar.</p>
+     *
+     * <p>En Java 7 se haría con:</p>
+     * <pre>{@code
+     * List<Persona> lista = new ArrayList<Persona>();
+     * lista.add(new Persona("Lucía", 34, "Madrid"));
+     * ... (una línea add por persona)
+     * return Collections.unmodifiableList(lista);
+     * }</pre>
+     * <p>o con {@code Arrays.asList(...)}, que tiene tamaño fijo pero permite modificar elementos.</p>
+     *
+     * @return una lista inmutable con 8 personas de ejemplo
      */
     public static List<Persona> ejemplo() {
         return List.of(

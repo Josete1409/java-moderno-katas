@@ -3,6 +3,10 @@ package dia1;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Tests del record {@link Persona}: accesores y {@code equals}/{@code hashCode}/{@code toString}
+ * generados por el compilador.
+ */
 class PersonaTest {
 
     @Test

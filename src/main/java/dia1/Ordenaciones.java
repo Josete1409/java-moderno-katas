@@ -4,10 +4,27 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Distintas formas de ordenar una lista de {@link Persona} usando {@link Comparator}.
+ *
+ * <p>Todos los métodos trabajan sobre una copia defensiva: la lista recibida
+ * nunca se modifica, y por eso aceptan también listas inmutables como las de
+ * {@link List#of}. Las ordenaciones son estables: los elementos iguales conservan
+ * su orden relativo original.</p>
+ *
+ * <p>Clase de utilidad: solo tiene métodos estáticos y no se instancia.</p>
+ */
 public class Ordenaciones {
+
+    /** Clase de utilidad: no se instancia. */
+    private Ordenaciones() {
+    }
 
     /**
      * Ordena por edad ascendente SIN modificar la lista recibida.
+     *
+     * @param personas lista de personas a ordenar (puede ser inmutable)
+     * @return una lista nueva con las mismas personas ordenadas por edad de menor a mayor
      */
     public static List<Persona> porEdad(List<Persona> personas) {
         // Copia defensiva: la lista original no se toca (y List.of no permitiría ordenarla).
@@ -33,8 +50,12 @@ public class Ordenaciones {
 
     /**
      * Ordena por nombre alfabéticamente.
-     * Limitación: String.compareTo ordena por código Unicode, no por reglas del español
-     * (una "Á" inicial iría después de la "Z"). Para texto real se usa java.text.Collator.
+     * Limitación: {@link String#compareTo(String)} ordena por código Unicode, no por reglas
+     * del español (una "Á" inicial iría después de la "Z"). Para texto real se usa
+     * {@link java.text.Collator}.
+     *
+     * @param personas lista de personas a ordenar (puede ser inmutable)
+     * @return una lista nueva con las mismas personas ordenadas por nombre
      */
     public static List<Persona> porNombre(List<Persona> personas) {
         List<Persona> copia = new ArrayList<>(personas);
@@ -46,6 +67,10 @@ public class Ordenaciones {
 
     /**
      * Ordena por ciudad (A-Z) y, dentro de cada ciudad, por edad de mayor a menor.
+     *
+     * @param personas lista de personas a ordenar (puede ser inmutable)
+     * @return una lista nueva con las mismas personas ordenadas por ciudad ascendente
+     *         y edad descendente
      */
     public static List<Persona> porCiudadYEdadDescendente(List<Persona> personas) {
         List<Persona> copia = new ArrayList<>(personas);

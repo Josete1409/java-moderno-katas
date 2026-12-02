@@ -7,10 +7,12 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Tests con JUnit 5 (paquete org.junit.jupiter).
- * Si en Java 7 usabas JUnit 4, las diferencias son: otro paquete (org.junit),
- * @Test viene de org.junit.Test, los métodos y la clase debían ser public,
- * y @Before/@After pasan a llamarse @BeforeEach/@AfterEach.
+ * Tests de {@link Ordenaciones}.
+ *
+ * <p>Tests con JUnit 5 (paquete {@code org.junit.jupiter}).
+ * Si en Java 7 usabas JUnit 4, las diferencias son: otro paquete ({@code org.junit}),
+ * {@code @Test} viene de {@code org.junit.Test}, los métodos y la clase debían ser public,
+ * y {@code @Before}/{@code @After} pasan a llamarse {@code @BeforeEach}/{@code @AfterEach}.</p>
  */
 class OrdenacionesTest {
 

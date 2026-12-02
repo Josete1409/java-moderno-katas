@@ -2,7 +2,24 @@ package dia1;
 
 import java.util.Scanner;
 
+/**
+ * Punto de entrada del proyecto.
+ *
+ * <p>Muestra por consola las distintas ordenaciones y filtros sobre
+ * {@link Persona#ejemplo()} y después arranca una calculadora interactiva
+ * basada en {@link Calculadora}.</p>
+ */
 public class Main {
+
+    /** Clase de arranque: no se instancia. */
+    private Main() {
+    }
+
+    /**
+     * Imprime los ejemplos de ordenación y filtrado y lanza la calculadora interactiva.
+     *
+     * @param args argumentos de línea de comandos (no se usan)
+     */
     public static void main(String[] args) {
         System.out.println("Por nombre alfabetico:");
         // forEach(System.out::println) = Java 8 (forEach en Iterable + method reference).
@@ -23,6 +40,14 @@ public class Main {
 
     }
 
+    /**
+     * Bucle de lectura por consola: lee líneas con el formato
+     * {@code numero operador numero} (por ejemplo {@code 8 / 2}) y muestra el resultado.
+     *
+     * <p>Termina al introducir una línea vacía. Los errores de formato, los números
+     * no válidos, las operaciones no soportadas y la división por cero se informan
+     * por consola sin detener el bucle.</p>
+     */
     static void calculadoraInteractiva() {
         Scanner sc = new Scanner(System.in);
         System.out.println("Escribe: numero operador numero (ejemplo: 8 / 2). Vacío para salir.");

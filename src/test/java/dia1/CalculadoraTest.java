@@ -4,6 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests de {@link Calculadora}: las cinco operaciones soportadas, un símbolo
+ * desconocido y la división por cero.
+ */
 class CalculadoraTest {
 
     private static final double DELTA = 1e-9;

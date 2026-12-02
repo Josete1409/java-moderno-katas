@@ -7,6 +7,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests de {@link ReferenciasAMetodos}: comprueba que cada <i>method reference</i>
+ * se comporta como la lambda equivalente.
+ */
 class ReferenciasAMetodosTest {
 
     @Test

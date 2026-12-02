@@ -8,6 +8,10 @@ import java.util.function.Predicate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests de {@link Filtros}: filtrado con predicados simples y compuestos
+ * ({@code and}, {@code or}, {@code negate}), casos límite y {@link Filtros#todos}.
+ */
 class FiltrosTest {
 
     private final Predicate<Persona> mayorDe30 = p -> p.edad() > 30;
