@@ -21,4 +21,5 @@ class PersonaTest {
         assertEquals(a.hashCode(), b.hashCode()); // hashCode generado
         assertEquals("Persona[nombre=Lucía, edad=34, ciudad=Madrid]", a.toString());
     }
+
 }

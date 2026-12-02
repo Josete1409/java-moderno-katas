@@ -72,7 +72,7 @@ Se irán añadiendo paquetes `dia2`, `dia3`, etc. según avance el plan.
 - [x] Ordenaciones con lambdas y `Comparator` (por edad, nombre, ciudad y edad descendente)
 - [x] Tests que verifican el orden completo y que la lista original no se modifica
 - [x] Filtros con `Predicate` (`and`, `or`, `negate`)
-- [ ] Interfaz funcional propia y calculadora con `Map<String, Operacion>`
+- [x] Interfaz funcional propia y calculadora con `Map<String, Operacion>`
 - [ ] Method references
 - [ ] `Function`, `Supplier`, `Consumer`, composición y memoización
 - [ ] Mini proyecto: motor de reglas de validación de pedidos
