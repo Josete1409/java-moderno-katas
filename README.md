@@ -71,7 +71,7 @@ Se irán añadiendo paquetes `dia2`, `dia3`, etc. según avance el plan.
 - [x] `Persona` como record
 - [x] Ordenaciones con lambdas y `Comparator` (por edad, nombre, ciudad y edad descendente)
 - [x] Tests que verifican el orden completo y que la lista original no se modifica
-- [ ] Filtros con `Predicate` (`and`, `or`, `negate`)
+- [x] Filtros con `Predicate` (`and`, `or`, `negate`)
 - [ ] Interfaz funcional propia y calculadora con `Map<String, Operacion>`
 - [ ] Method references
 - [ ] `Function`, `Supplier`, `Consumer`, composición y memoización

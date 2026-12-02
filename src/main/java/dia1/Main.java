@@ -12,5 +12,9 @@ public class Main {
 
         System.out.println("Por ciudad y edad descendente:");
         Ordenaciones.porCiudadYEdadDescendente(Persona.ejemplo()).forEach(System.out::println);
+
+        System.out.println("Mayores de 30 y de Madrid:");
+        Filtros.filtrar(Persona.ejemplo(), p -> p.edad() > 30 && p.ciudad().equals("Madrid"))
+                .forEach(System.out::println);
     }
 }
