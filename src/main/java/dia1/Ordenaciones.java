@@ -13,9 +13,7 @@ public class Ordenaciones {
         // Copia defensiva: la lista original no se toca (y List.of no permitiría ordenarla).
         List<Persona> copia = new ArrayList<>(personas);
 
-        // List.sort(Comparator) es Java 8. La lambda (a, b) -> ... implementa
-        // Comparator.compare. Integer.compare evita el error clásico de restar (a - b),
-        // que puede desbordar con valores grandes.
+        // List.sort(Comparator) es Java 8.
         //
         // Java 7:
         //   Collections.sort(copia, new Comparator<Persona>() {
@@ -25,7 +23,11 @@ public class Ordenaciones {
         //       }
         //   });
         // (5 líneas de clase anónima para expresar una sola idea)
-        copia.sort((a, b) -> Integer.compare(a.edad(), b.edad()));
+
+        // Antes: copia.sort((a, b) -> Integer.compare(a.edad(), b.edad()));
+        // Ahora: comparingInt recibe una "clave" (Persona::edad) y construye el Comparator.
+        // comparingInt evita el boxing a Integer que haría comparing(Persona::edad).
+        copia.sort(Comparator.comparingInt(Persona::edad));
         return copia;
     }
 
@@ -36,7 +38,9 @@ public class Ordenaciones {
      */
     public static List<Persona> porNombre(List<Persona> personas) {
         List<Persona> copia = new ArrayList<>(personas);
-        copia.sort((a, b) -> a.nombre().compareTo(b.nombre()));
+        // Antes: copia.sort((a, b) -> a.nombre().compareTo(b.nombre()));
+        // Ahora: comparing recibe una "clave" (Persona::nombre) y construye el Comparator.
+        copia.sort(Comparator.comparing(Persona::nombre));
         return copia;
     }
 

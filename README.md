@@ -73,9 +73,9 @@ Se irán añadiendo paquetes `dia2`, `dia3`, etc. según avance el plan.
 - [x] Tests que verifican el orden completo y que la lista original no se modifica
 - [x] Filtros con `Predicate` (`and`, `or`, `negate`)
 - [x] Interfaz funcional propia y calculadora con `Map<String, Operacion>`
-- [ ] Method references
-- [ ] `Function`, `Supplier`, `Consumer`, composición y memoización
-- [ ] Mini proyecto: motor de reglas de validación de pedidos
+- [x] Method references
+- [x] `Function`, `Supplier`, `Consumer`, composición y memoización
+- [x] Mini proyecto: motor de reglas de validación de pedidos
 
 ### Próximas semanas
 

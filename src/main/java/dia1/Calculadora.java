@@ -5,7 +5,12 @@ import java.util.Map;
 public class Calculadora {
 
     private static final Map<String, Operacion> OPERACIONES = Map.of(
-            "+", (a, b) -> a + b,
+            // Method reference a un método estático: Double.sum(double, double)
+            "+", Double::sum,
+
+            // Estas tres siguen como lambdas porque no se pueden convertir:
+            // "-" y "*" usan operadores (no hay un método estándar equivalente),
+            // y "/" necesita lógica propia (el if y la excepción).
             "-", (a, b) -> a - b,
             "*", (a, b) -> a * b,
             "/", (a, b) -> {
@@ -14,6 +19,8 @@ public class Calculadora {
                 }
                 return a / b;
             },
+
+            // Method reference a Math.pow(double, double)
             "^", Math::pow
     );
 
